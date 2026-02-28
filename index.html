@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HD Video Downloader</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-cloud-arrow-down"></i>
+                <h1>HD Video Downloader</h1>
+            </div>
+            <p>Download your favorite videos from Facebook, YouTube, TikTok, and more.</p>
+        </header>
+
+        <div class="main-card">
+            <div class="input-group">
+                <i class="fa-solid fa-link input-icon"></i>
+                <input type="text" id="videoUrl" placeholder="Paste your video link here (e.g., https://youtube.com/...)">
+                <button id="fetchBtn" class="primary-btn">Analyze</button>
+            </div>
+            <div class="error-msg" id="errorMsg">Please enter a valid URL.</div>
+            
+            <div class="supported-platforms">
+                <div class="platform"><i class="fa-brands fa-youtube" style="color:#ff0000"></i> YouTube</div>
+                <div class="platform"><i class="fa-brands fa-facebook" style="color:#1877f2"></i> Facebook</div>
+                <div class="platform"><i class="fa-brands fa-tiktok" style="color:#000000; text-shadow: 1px 1px 0px #00f2fe, -1px -1px 0px #fe0979;"></i> TikTok</div>
+                <div class="platform"><i class="fa-brands fa-instagram" style="background: -webkit-linear-gradient(#f09433, #e6683c, #dc2743, #cc2366, #bc1888); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i> Instagram</div>
+            </div>
+
+            <!-- Result Section (Initially Hidden) -->
+            <div class="result-card hidden" id="resultCard">
+                <div class="video-preview">
+                    <img id="thumbnail" src="" alt="Video Thumbnail">
+                </div>
+                <div class="video-info">
+                    <h3 id="videoTitle">Dummy Video Title</h3>
+                    <p id="videoDuration">12:34 • Source: <span id="videoSource">YouTube</span></p>
+
+                    <div class="download-options">
+                        <label for="resolutionSelect">Select Quality:</label>
+                        <div class="custom-select-wrapper">
+                            <select id="resolutionSelect">
+                                <option value="1080p">1080p HD (MP4)</option>
+                                <option value="720p">720p (MP4)</option>
+                                <option value="480p">480p (MP4)</option>
+                                <option value="360p">360p (MP4)</option>
+                                <option value="audio">Audio Only (MP3)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="downloadBtn" class="success-btn">
+                        <i class="fa-solid fa-download"></i> Download Video
+                    </button>
+                </div>
+            </div>
+
+            <!-- Downloading Progress (Initially Hidden) -->
+            <div class="progress-section hidden" id="progressSection">
+                <h4 id="progressStatusText">Downloading...</h4>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+                <p id="progressText">0%</p>
+                <div class="success-message hidden" id="successMessage">
+                    <i class="fa-solid fa-circle-check"></i> Download Complete!
+                </div>
+                <!-- Restart button to try another video -->
+                <button id="restartBtn" class="primary-btn hidden" style="margin-top: 20px; width: 100%;">Download Another Video</button>
+            </div>
+
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
